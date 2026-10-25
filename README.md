@@ -8,6 +8,28 @@ Acas? folose?te acum `assets/videos/hero-detail.mp4` ?i posterul extras `assets/
 
 # VELORA Dental
 
+## Motion — efecte pe designul original
+
+Motion pentru JavaScript 14.6.0 este păstrată local în `assets/js/vendor/` și
+încărcată cu `defer` înainte de scriptul site-ului, pe toate cele cinci pagini.
+Designul și filtrele/degradeul Hero rămân cele restaurate din commit-ul local
+`29e727e`. Efectele originale de scroll și hover sunt păstrate. Motion Mini
+controlează apariții mai vizibile și decalate ale textelor, fotografiilor și
+iconițelor, deschiderea meniului mobil, răspunsurile FAQ și fotografiile galeriei.
+Fiecare element are o singură animație de intrare; dacă Motion lipsește sau
+eșuează, se folosește Web Animations API. Nu se adaugă biblioteci.
+
+Mișcarea redusă dezactivează efectele. Schimbarea preferinței sau revenirea la
+fila vizibilă permite pornirea intrărilor încă neafișate. Efectele active sunt
+anulate la focus, ascunderea filei sau activarea mișcării reduse; stilurile inline
+sunt restaurate. `window.veloraMotion` oferă diagnostice locale despre motor,
+numărul efectelor pornite și eventualul fallback, fără afișare în interfață.
+
+Sursele și licența sunt în `assets/js/vendor/README.md`. `node motion-check.cjs`
+verifică integrarea și ciclul de viață. `qa/motion-browser-check.html` rulează
+verificări reale de randare și controale pe cele cinci pagini la 390/768/1280px.
+Cu biblioteca inclusă, verificarea HTTP acoperă 44 de pagini și resurse.
+
 Site static de portofoliu realizat în HTML, CSS și JavaScript, fără dependențe sau proces de build. Nu a fost publicat.
 
 ## Deschidere

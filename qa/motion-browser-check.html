@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><link rel="icon" href="../assets/icons/favicon.svg"><title>VELORA local browser checks</title>
+<style>body{font:16px/1.6 system-ui;margin:20px;color:#153f35}iframe{display:block;border:1px solid #ccc;height:640px;margin-top:20px}pre{white-space:pre-wrap;font-size:14px}button{padding:10px 16px}</style>
+<h1>VELORA local browser checks</h1>
+<p>This local QA page tests the actual website and Motion in this browser. It does not send forms or change files.</p>
+<button id="start">Run all five pages at 390, 768 and 1280px</button>
+<pre id="results" role="status">Ready.</pre><div id="preview"></div>
+<script>
+const results=document.querySelector('#results'),preview=document.querySelector('#preview');
+const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+const assert=(condition,message)=>{if(!condition)throw Error(message)};
+document.querySelector('#start').onclick=async()=>{
+ document.querySelector('#start').disabled=true;results.textContent='Running...\n';let failures=0,passes=0;
+ for(const width of [390,768,1280])for(const page of ['index.html','servicii.html','clinica.html','echipa.html','contact.html']){
+  const frame=document.createElement('iframe');frame.style.width=width+'px';frame.title=page+' '+width;
+  try{
+   let rejectLoad;
+   const loaded=new Promise((resolve,reject)=>{rejectLoad=reject;frame.onload=resolve;frame.onerror=()=>reject(Error('Page failed to load'))});
+   const timeout=setTimeout(()=>rejectLoad(Error('Load timed out')),10000);
+   frame.src='../'+page;preview.replaceChildren(frame);await loaded;clearTimeout(timeout);await wait(150);
+   const w=frame.contentWindow,d=frame.contentDocument;
+   assert(typeof w.Motion?.animateMini==='function','Motion Mini unavailable');
+   assert(w.veloraMotion,'Site script did not initialize');
+   assert(w.veloraMotion.fallbacks===0,'Motion fell back: '+w.veloraMotion.lastError);
+   const reduced=w.matchMedia('(prefers-reduced-motion: reduce)').matches;
+   const heading=d.querySelector('h1');
+   if(!reduced){
+    assert(w.veloraMotion.started>0,'Natural entrance effects did not start');
+    w.animateSiteElement(heading,{opacity:[.1,1],transform:['translateY(24px)','translateY(0)']},.7);
+    await wait(150);
+    const opacity=Number(w.getComputedStyle(heading).opacity);
+    assert(opacity>.1&&opacity<1,'No intermediate animated opacity: '+opacity);
+    assert(heading.getAnimations().some(a=>a.playState==='running'),'No running browser animation');
+    w.cancelSiteElement(heading);await wait(20);
+    assert(w.getComputedStyle(heading).opacity==='1','Opacity was not restored');
+   }
+   assert(d.documentElement.scrollWidth<=w.innerWidth+2,'Horizontal page overflow');
+   const menu=d.querySelector('.menu-toggle');
+   if(width<=800){menu.click();assert(menu.getAttribute('aria-expanded')==='true','Menu did not open');d.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Escape'}));assert(menu.getAttribute('aria-expanded')==='false','Menu did not close');}
+   const faq=d.querySelector('.faq details');
+   if(faq){faq.querySelector('summary').click();await wait(60);assert(faq.open,'FAQ did not open');faq.open=false;}
+   const photo=d.querySelector('[data-gallery]');
+   if(photo){photo.click();assert(d.querySelector('.lightbox').open,'Gallery did not open');d.querySelector('.lightbox-next').click();d.querySelector('.lightbox-close').click();await wait(60);assert(!d.querySelector('.lightbox').open,'Gallery did not close');assert(d.activeElement===photo,'Gallery focus was not restored');}
+   const form=d.querySelector('#formular');
+   if(form){assert(!form.dispatchEvent(new w.Event('submit',{cancelable:true})),'Submit was not blocked');assert(form.querySelector('button').type==='button','Form button changed');}
+   assert(w.veloraMotion.lastError===null,'Animation error: '+w.veloraMotion.lastError);
+   passes++;results.textContent+='PASS '+page+' '+width+'px: '+(reduced?'reduced motion respected':'Motion rendered and cleaned up')+'; controls; no overflow\n';
+  }catch(error){failures++;results.textContent+='FAIL '+page+' '+width+'px: '+error.message+'\n';}
+ }
+ preview.replaceChildren();results.textContent+='DONE: '+passes+' passed; '+failures+' failed.';document.title='VELORA checks: '+passes+' passed, '+failures+' failed';document.querySelector('#start').disabled=false;
+};
+</script></html>

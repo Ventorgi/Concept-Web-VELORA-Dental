@@ -184,3 +184,17 @@ main p{max-width:66ch;text-wrap:pretty}
  .footer-bottom{font-size:10px}
 }
 @media(prefers-reduced-motion:reduce){.hero-media img,.hero-media video{animation:none}}
+
+/* Additional interaction only; the restored layout and Hero media stay intact. */
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .line-icon,.steps article>span{transition:rotate .4s var(--ease-out)}
+ .benefits article:hover .line-icon,.steps article:hover>span{rotate:-8deg}
+ .service-card{transition:box-shadow .35s var(--ease-out)}
+ .service-card:hover{box-shadow:0 12px 28px #153f350d}
+}
+@media(prefers-reduced-motion:no-preference){
+ .button:active{transform:translateY(-1px) scale(.98)}
+ .gallery-item:active>span{transform:scale(.93)}
+ .hero-bottom>a{animation:velora-scroll-cue 1.8s ease-in-out 3}
+}
+@keyframes velora-scroll-cue{0%,100%{translate:0 0}50%{translate:0 7px}}
