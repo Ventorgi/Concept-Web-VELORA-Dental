@@ -1,3 +1,11 @@
+## Fotografii active pentru echip?
+
+- dentist-17792882.jpg https://www.pexels.com/photo/smiling-dentist-posing-by-the-treatment-chair-17792882/
+- dentist-5355860.jpg https://www.pexels.com/photo/5355860/
+- dentist-6812557.jpg https://www.pexels.com/photo/6812557/
+
+[Licen?a Pexels](https://www.pexels.com/license/). Profiluri fictive, f?r? afiliere. Portretele team-*.jpg de mai jos sunt retrase.
+
 ## Hero restaurat
 
 La cererea utilizatorului, Acasa foloseste din nou videoclipul initial `assets/videos/hero.mp4` si posterul `assets/images/hero-poster.jpg`, anterioare variantelor cinematic si detail.

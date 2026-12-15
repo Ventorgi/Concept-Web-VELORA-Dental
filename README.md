@@ -14,6 +14,6 @@ Pentru regresii locale rulează cu Node.js fișierele `verify.cjs`, `interaction
 
 ## Starea materialelor media
 
-Materialele sunt acum descărcate și integrate: 16 fotografii stock WebP, trei portrete originale generate cu ImageGen, două videoclipuri MP4 720p și două postere oficiale JPEG. Portretele nu reprezintă medici reali. Toate sunt locale; nu există hotlinkuri. Ilustrațiile SVG inițiale rămân în folder ca resurse neutilizate.
+Materialele sunt acum descărcate și integrate: 16 fotografii stock WebP, trei fotografii ilustrative Pexels, două videoclipuri MP4 720p și două postere oficiale JPEG. Portretele nu reprezintă medici reali. Toate sunt locale; nu există hotlinkuri. Ilustrațiile SVG inițiale rămân în folder ca resurse neutilizate.
 
 Manrope și Cormorant Garamond sunt locale în WOFF2, cu subset latin-ext și licențe OFL. `assets/css/fonts.css` este încărcat înainte de stilurile site-ului. Generatorul preferă WebP, apoi JPEG, apoi SVG și citește dimensiunile imaginilor. `Download-Photos.ps1` poate recupera fotografiile absente din selecția documentată în `assets/photos.json`; omite fișierele existente. Nu este necesar pentru vizitarea site-ului.
