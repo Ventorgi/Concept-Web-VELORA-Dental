@@ -36,7 +36,7 @@ function setup({reduced=false,hidden=false,motion=true,throws=false}={}){
  for(const n of [title,photo,icon,nav,answer])n.makeAnimation=(k,o,e)=>makeAnimation(n,k,o,e);
  nav.querySelectorAll=()=>[];document.hidden=hidden;preference.matches=reduced;
  document.querySelector=s=>({'.header':header,'.menu-toggle':menu,'#navigation':nav}[s]||null);
- document.querySelectorAll=s=>s==='.faq details'?[details]:s.startsWith('main h1, main h2')?[title]:s.startsWith('main img:not')?[photo]:s==='.line-icon, .steps article>span'?[icon]:s.startsWith('main h1,main h2')?[title,photo]:[];
+ document.querySelectorAll=s=>s==='.faq details'?[details]:s.startsWith('main .section-heading')?[title]:s==='.panorama img'?[photo]:s==='.line-icon'?[icon]:s==='.panorama>img'?[photo]:[];
  class Observer{constructor(callback){this.callback=callback;this.targets=new Set();observers.push(this)}observe(n){this.targets.add(n)}unobserve(n){this.targets.delete(n)}}
  const window={IntersectionObserver:Observer};
  if(motion)window.Motion={animateMini(n,k,o){if(throws)throw Error('Test engine failure');return makeAnimation(n,k,o,'Motion')}};
@@ -47,7 +47,7 @@ function setup({reduced=false,hidden=false,motion=true,throws=false}={}){
 (async()=>{
  const normal=setup();normal.observers[0].callback([normal.title,normal.photo,normal.icon].map(target=>({target,isIntersecting:true})));
  assert.equal(normal.animations.length,3);assert(normal.animations.every(a=>a.engine==='Motion'));
- assert(normal.animations[0].keyframes.transform[0].includes('34px'));assert(normal.animations[1].keyframes.transform[0].includes('1.065'));
+ assert(normal.animations[0].keyframes.transform[0].includes('20px'));assert(normal.animations[1].keyframes.transform[0].includes('1.065'));
  normal.document.emit('focusin',{target:normal.title});assert(normal.animations[0].cancelled);assert.equal(normal.title.styles.size,0);
  normal.preference.matches=true;normal.preference.emit('change');assert(normal.animations.every(a=>a.cancelled));assert.equal(normal.photo.styles.size,0);
  const deferred=setup({hidden:true});deferred.observers[0].callback([{target:deferred.title,isIntersecting:true}]);assert.equal(deferred.animations.length,0);

@@ -10,8 +10,8 @@ class Node{
 function setup({width=1440,reduced=false,saveData=false}={}){
  const map={};for(const key of ['.header','.menu-toggle','#navigation','#hero-video','#video-toggle','.hero','.lightbox'])map[key]=new Node();
  const document=new Node(),motion=new Node(),screen=new Node(),observers=[];
- motion.matches=reduced;screen.matches=width>800;document.hidden=false;document.body=new Node();
- const video=map['#hero-video'];video.dataset.src='assets/videos/hero-cinematic.mp4';
+ motion.matches=reduced;screen.matches=width>960;document.hidden=false;document.body=new Node();
+ const video=map['#hero-video'];video.dataset.src='assets/videos/hero-stable-a.mp4';
  map['#navigation'].querySelectorAll=()=>[];
  const photos=[new Node(),new Node(),new Node()],picture=new Node();photos.forEach((p,i)=>{p.dataset.gallery='photo-'+i;p.querySelector=()=>({alt:'Image '+i})});
  const dialog=map['.lightbox'];const controls={'.lightbox-close':new Node(),'.lightbox-prev':new Node(),'.lightbox-next':new Node(),img:picture};dialog.querySelector=s=>controls[s];
@@ -20,12 +20,12 @@ function setup({width=1440,reduced=false,saveData=false}={}){
  vm.runInNewContext(fs.readFileSync('assets/js/script.js','utf8'),{document,window:{IntersectionObserver:Observer},IntersectionObserver:Observer,matchMedia:s=>s.includes('reduce')?motion:screen,navigator:{connection:{saveData}},innerWidth:width,scrollY:0,addEventListener(){},setTimeout:f=>f()});
  return {video,toggle:map['#video-toggle'],motion,document,observers,photos,dialog,controls,picture};
 }
-const desktop=setup();assert.equal(desktop.video.src,'assets/videos/hero-cinematic.mp4');assert.equal(desktop.video.playbackRate,.85);assert.equal(desktop.video.paused,false);
+const desktop=setup();assert.equal(desktop.video.src,'assets/videos/hero-stable-a.mp4');assert.equal(desktop.video.playbackRate,0.65);assert.equal(desktop.video.paused,false);
 desktop.toggle.emit('click');assert(desktop.video.paused);assert.equal(desktop.video.style.animationPlayState,'paused');
 desktop.observers[0].callback([{isIntersecting:false}]);desktop.observers[0].callback([{isIntersecting:true}]);assert(desktop.video.paused,'Manual pause must persist after scrolling back');
 desktop.toggle.emit('click');assert(!desktop.video.paused);
 desktop.observers[0].callback([{isIntersecting:false}]);assert(desktop.video.paused);desktop.observers[0].callback([{isIntersecting:true}]);assert(!desktop.video.paused);
-desktop.motion.emit('change',{matches:true});assert.equal(desktop.video.src,'');assert(desktop.video.paused);assert(desktop.toggle.hidden);
+desktop.motion.matches=true;desktop.motion.emit('change',{matches:true});assert.equal(desktop.video.src,'');assert(desktop.video.paused);assert(desktop.toggle.hidden);
 for(const options of [{width:390},{reduced:true},{saveData:true}])assert.equal(setup(options).video.src,undefined,'Poster-only mode must not download video');
 const gallery=setup();gallery.photos[2].emit('click');assert(gallery.dialog.open);assert.equal(gallery.picture.src,'photo-2');assert(gallery.controls['.lightbox-close'].focused);
 gallery.controls['.lightbox-next'].emit('click');assert.equal(gallery.picture.src,'photo-0');
