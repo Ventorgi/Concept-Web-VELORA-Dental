@@ -319,16 +319,37 @@ form [role=status]:not(:empty){margin-top:16px;color:var(--green);font-weight:60
 }
 @keyframes step-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
 
-/* Hero pe telefon */
-@media(max-width:540px){
- .hero .actions .button{justify-content:center}
- .hero .actions .button span{display:none}
- .hero-bottom>a{font-size:0;animation:none;transform:none}
- .hero-bottom>a::before{
-  content:"";
-  width:10px;height:10px;
-  border-right:1.5px solid currentColor;
-  border-bottom:1.5px solid currentColor;
-  transform:translateY(-3px) rotate(45deg);
+/* Navigare mobilă: indicatori desenați independent de fontul dispozitivului. */
+@media(max-width:960px){
+ .button,.hero .actions .button{justify-content:center}
+ .button span[aria-hidden],.footer-grid a span[aria-hidden]{display:none}
+ .text-link,.service-nav a{align-items:center;gap:14px}
+ .service-nav a{display:flex;justify-content:space-between}
+ .hero-bottom>a,.hero-bottom>a:hover{animation:none;transform:none}
+ .text-link>span,.service-card>div>span,.service-nav a>span{
+  display:grid;place-items:center;flex:none;width:22px;height:22px;
+  color:var(--green);
  }
+ .hero-bottom>a,.text-link>span,.service-card>div>span,.service-nav a>span,
+ .gallery-item>span,.lightbox .lightbox-prev,.lightbox .lightbox-next{font-size:0}
+ .hero-bottom>a::before,.text-link>span::before,.service-card>div>span::before,
+ .service-nav a>span::before,.lightbox-prev::before,.lightbox-next::before{
+  content:"";display:block;width:9px;height:9px;
+  border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;
+  transform:rotate(-45deg);
+ }
+ .hero-bottom>a::before,.service-nav a>span::before{transform:translateY(-2px) rotate(45deg)}
+ .lightbox .lightbox-prev,.lightbox .lightbox-next,.lightbox .lightbox-close{
+  display:grid;place-items:center;border-radius:50%;padding:0;
+ }
+ .lightbox-prev::before{transform:translateX(2px) rotate(135deg)}
+ .lightbox-next::before{transform:translateX(-2px) rotate(-45deg)}
+ .gallery-item>span{width:34px;height:34px;bottom:10px;right:10px;border-radius:50%;color:var(--green)}
+ .gallery-item>span::before,.gallery-item>span::after{
+  content:"";grid-area:1/1;width:7px;height:7px;
+  border-top:1.5px solid;border-right:1.5px solid;
+ }
+ .gallery-item>span::before{transform:translate(3px,-3px)}
+ .gallery-item>span::after{transform:translate(-3px,3px) rotate(180deg)}
+ .service-card:hover>div>span,.gallery-item:hover>span{transform:none}
 }
